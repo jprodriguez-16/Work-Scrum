@@ -1,0 +1,162 @@
+/* =============================================
+   STUDY BUDDY — Login/Registro
+   Estética original StudyBuddy
+   ============================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-primary: #6366f1;
+  --color-primary-dark: #4f46e5;
+  --color-secondary: #8b5cf6;
+  --color-accent: #ec4899;
+  --color-success: #10b981;
+  --color-danger: #ef4444;
+  --color-white: #ffffff;
+  --color-light: #f8fafc;
+  --color-gray: #94a3b8;
+  --color-gray-dark: #475569;
+  --color-dark: #1e293b;
+  --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --shadow-xl: 0 20px 40px rgba(0,0,0,.18);
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-full: 9999px;
+  --transition: 0.3s ease;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--gradient-primary);
+  overflow:hidden; position:relative;
+}
+
+/* Fondo animado */
+.background-animation{ position:fixed; inset:0; z-index:0; overflow:hidden; }
+.circle{ position:absolute; border-radius:50%; background:rgba(255,255,255,.1); animation:float 20s infinite; }
+.circle-1{ width:500px; height:500px; top:-200px; left:-200px; animation-delay:0s; }
+.circle-2{ width:400px; height:400px; bottom:-150px; right:-150px; animation-delay:5s; }
+.circle-3{ width:300px; height:300px; top:50%; right:-100px; animation-delay:10s; }
+@keyframes float{
+  0%,100%{ transform:translate(0,0) scale(1); }
+  33%{ transform:translate(50px,-50px) scale(1.1); }
+  66%{ transform:translate(-50px,50px) scale(0.9); }
+}
+
+/* Contenedor principal */
+.login-container{
+  position:relative; z-index:1;
+  display:grid; grid-template-columns:1fr 1fr;
+  max-width:1100px; width:92%;
+  background:var(--color-white);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-xl);
+  overflow:hidden;
+  animation:slideUp .6s ease;
+}
+@keyframes slideUp{ from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+/* Lado izquierdo */
+.login-left{
+  background:var(--gradient-primary);
+  padding:3.5rem 3rem;
+  display:flex; flex-direction:column; justify-content:center;
+  color:white;
+}
+.logo-section{ margin-bottom:2.5rem; }
+.logo-section i{ font-size:3.5rem; margin-bottom:1rem; opacity:.9; }
+.logo-section h1{ font-size:2.2rem; font-weight:700; margin-bottom:.5rem; }
+.logo-section .tagline{ font-size:1rem; opacity:.8; line-height:1.6; }
+
+.features{ display:flex; flex-direction:column; gap:1.5rem; }
+.feature-item{ display:flex; align-items:flex-start; gap:1.25rem; }
+.feature-item i{
+  font-size:1.6rem; background:rgba(255,255,255,.2);
+  width:50px; height:50px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.feature-item h3{ font-size:1rem; font-weight:600; margin-bottom:.2rem; }
+.feature-item p{ font-size:.88rem; opacity:.8; }
+
+/* Lado derecho */
+.login-right{
+  padding:3rem 3.5rem;
+  display:flex; align-items:center; justify-content:center;
+}
+.form-container{ width:100%; max-width:380px; }
+.form-container.hidden{ display:none; }
+
+.form-container h2{ font-size:1.6rem; font-weight:700; color:var(--color-dark); margin-bottom:.35rem; }
+.form-subtitle{ color:var(--color-gray); font-size:.92rem; margin-bottom:2rem; }
+
+.form-group{ margin-bottom:1.25rem; }
+.form-group label{
+  display:flex; align-items:center; gap:.4rem;
+  font-size:.85rem; font-weight:600; color:var(--color-gray-dark); margin-bottom:.4rem;
+}
+.form-group input,
+.form-group select{
+  width:100%; padding:.75rem 1rem;
+  border:1.5px solid #e2e8f0; border-radius:var(--radius-sm);
+  font-family:'Poppins',sans-serif; font-size:.9rem; color:var(--color-dark);
+  background:white; outline:none; transition:border-color var(--transition);
+}
+.form-group input:focus,
+.form-group select:focus{ border-color:var(--color-primary); box-shadow:0 0 0 3px rgba(99,102,241,.12); }
+
+.btn{
+  display:flex; align-items:center; justify-content:center; gap:.5rem;
+  width:100%; padding:.85rem 1.5rem; border:none; border-radius:var(--radius-sm);
+  font-family:'Poppins',sans-serif; font-size:.95rem; font-weight:600;
+  cursor:pointer; transition:all var(--transition);
+}
+.btn-primary{
+  background:var(--gradient-primary); color:white;
+  box-shadow:0 4px 12px rgba(99,102,241,.4);
+}
+.btn-primary:hover{ opacity:.92; transform:translateY(-1px); box-shadow:0 6px 18px rgba(99,102,241,.45); }
+
+.form-footer{ margin-top:1.5rem; text-align:center; color:var(--color-gray); font-size:.9rem; }
+.form-footer a{ color:var(--color-primary); font-weight:600; cursor:pointer; }
+.form-footer a:hover{ text-decoration:underline; }
+
+/* Tabs */
+.tabs-nav{ display:flex; border-bottom:2px solid #e2e8f0; margin-bottom:1.75rem; }
+.tab-btn{
+  flex:1; padding:.65rem; text-align:center; font-family:'Poppins',sans-serif;
+  font-size:.88rem; font-weight:600; color:var(--color-gray); border:none;
+  background:none; cursor:pointer; border-bottom:2px solid transparent;
+  margin-bottom:-2px; transition:all .2s;
+}
+.tab-btn.active{ color:var(--color-primary); border-bottom-color:var(--color-primary); }
+
+/* Roles grid */
+.roles-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:6px; }
+.rol-card{
+  border:1.5px solid #e2e8f0; border-radius:var(--radius-sm);
+  padding:10px 6px; text-align:center; cursor:pointer; transition:all .15s;
+}
+.rol-card:has(input:checked){ border-color:var(--color-primary); background:rgba(99,102,241,.06); }
+.rol-card input{ display:none; }
+.rol-card .ri{ font-size:22px; display:block; margin-bottom:4px; }
+.rol-card .rn{ font-size:11px; font-weight:600; color:var(--color-gray); }
+.rol-card:has(input:checked) .rn{ color:var(--color-primary); }
+
+/* Alertas */
+.alert{ padding:12px 16px; border-radius:var(--radius-sm); font-size:.88rem; margin-bottom:1rem; border:1px solid; }
+.alert-success{ background:#f0fdf4; color:#166534; border-color:#bbf7d0; }
+.alert-error{ background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+
+/* Cuentas demo */
+.demo-accounts{ font-size:.78rem; color:var(--color-gray); line-height:1.9; text-align:center; margin-top:.75rem; }
+
+/* Responsive */
+@media(max-width:768px){
+  .login-container{ grid-template-columns:1fr; }
+  .login-left{ display:none; }
+  .login-right{ padding:2.5rem 2rem; }
+}
